@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>robo.school - Курсы робототехники для педагогов</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+        
+        :root {
+            --dark-background: #141024;
+            --gray-background: #F9F9F9;
+            --red-color: #D52027;
+            --red-hover: #b01a20;
+            --gray-color: #141024B2;
+            --light-gray: #e0e0e0;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Jost", sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-background);
+            color: var(--white);
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        
+        li {
+            list-style: none;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 40px;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .container {
+                padding: 0 80px;
+            }
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            border-radius: 5px;
+            border: none;
+            font-size: 18px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn--primary {
+            background-color: var(--red-color);
+            color: var(--white);
+        }
+        
+        .btn--primary:hover {
+            background-color: var(--red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(213, 32, 39, 0.3);
+        }
+        
+        .btn--outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn--outline:hover {
+            background-color: var(--white);
+            color: var(--dark-background);
+        }
+        
+        .section-title {
+            font-size: 50px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: var(--dark-background);
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Header */
+        .header {
+            background-color: var(--dark-background);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--white);
+        }
+        
+        .nav {
+            display: flex;
+        }
+        
+        .nav-list {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-link {
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--white);
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--red-color);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .header-phone {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--white);
+        }
+        
+        .header-phone:hover {
+            color: var(--red-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: var(--dark-background);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .hero-title {
+            font-size: 70px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        
+        .hero-description {
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* About Section */
+        .about {
+            background-color: var(--white);
+            padding: 100px 0;
+        }
+        
+        .about-intro {
+            font-size: 30px;
+            line-height: 1.6;
+            margin-bottom: 60px;
+            color: var(--dark-background);
+        }
+        
+        .about-accent {
+            font-weight: 600;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 70px;
+            font-weight: 600;
+            color: var(--red-color);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+        
+        .stat-description {
+            font-size: 18px;
+            color: var(--gray-color);
+        }
+        
+        /* Results Section */
+        .results {
+            background-color: var(--gray-background);
+            padding: 100px 0;
+        }
+        
+        .benefits-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .benefit-item {
+            padding: 30px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .benefit-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefit-icon {
+            font-size: 40px;
+            color: var(--red-color);
+            margin-bottom: 20px;
+        }
+        
+        .benefit-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-background);
+            margin-bottom: 15px;
+        }
+        
+        .benefit-description {
+            font-size: 18px;
+            color: var(--gray-color);
+        }
+        
+        /* Trainers Section */
+        .trainers {
+            background-color: var(--white);
+            padding: 100px 0;
+        }
+        
+        .trainers-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .trainer-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .trainer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .trainer-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .trainer-info {
+            padding: 25px;
+        }
+        
+        .trainer-name {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-background);
+            margin-bottom: 10px;
+        }
+        
+        .trainer-role {
+            font-size: 18px;
+            color: var(--gray-color);
+            margin-bottom: 15px;
+        }
+        
+        .trainer-link {
+            color: var(--red-color);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .trainer-link:hover {
+            gap: 10px;
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            background-color: var(--white);
+            padding: 100px 0;
+        }
+        
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .pricing-plan {
+            background-color: var(--dark-background);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: var(--transition);
+        }
+        
+        .pricing-plan:hover {
+            transform: scale(1.03);
+        }
+        
+        .plan-name {
+            font-size: 30px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .plan-price {
+            font-size: 50px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .plan-feature {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            flex-grow: 1;
+        }
+        
+        /* Reviews Section */
+        .reviews {
+            background-color: var(--gray-background);
+            padding: 100px 0;
+        }
+        
+        .reviews-container {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scrollbar-width: thin;
+        }
+        
+        .reviews-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .reviews-container::-webkit-scrollbar-thumb {
+            background: var(--red-color);
+            border-radius: 8px;
+        }
+        
+        .review-card {
+            flex: 0 0 350px;
+            background: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .review-text {
+            font-size: 18px;
+            color: var(--gray-color);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .author-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .author-name {
+            font-weight: 600;
+            color: var(--dark-background);
+        }
+        
+        .author-role {
+            font-size: 14px;
+            color: var(--gray-color);
+        }
+        
+        /* Application Section */
+        .application {
+            background: linear-gradient(rgba(20, 16, 36, 0.9), rgba(20, 16, 36, 0.9)), url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+        }
+        
+        .app-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .app-content {
+            flex: 1;
+        }
+        
+        .app-title {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .app-description {
+            font-size: 20px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+        
+        .app-form {
+            flex: 1;
+            max-width: 500px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+        
+        .form-input::placeholder {
+            color: #282944B2;
+            opacity: 0.7;
+        }
+        
+        /* FAQ Section */
+        .faq {
+            background-color: var(--white);
+            padding: 100px 0;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .faq-question {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-background);
+            padding: 20px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            font-size: 18px;
+            color: var(--gray-color);
+            padding-bottom: 20px;
+            display: none;
+        }
+        
+        .faq-active .faq-answer {
+            display: block;
+        }
+        
+        /* Partners Section */
+        .partners {
+            background-color: var(--gray-background);
+            padding: 80px 0;
+        }
+        
+        .partners-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .partner-logo {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: var(--transition);
+            max-width: 100%;
+        }
+        
+        .partner-logo:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--dark-background);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-description {
+            font-size: 16px;
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background: var(--red-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .footer-link {
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+        
+        .footer-link:hover {
+            opacity: 1;
+            color: var(--red-color);
+        }
+        
+        .footer-contact {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            opacity: 0.7;
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--red-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--red-hover);
+            transform: translateY(-5px);
+        }
+        
+        /* Media Queries */
+        @media (max-width: 1024px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+            }
+            
+            .app-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .app-form {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .hero-title {
+                font-size: 50px;
+            }
+            
+            .nav {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--dark-background);
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav.active {
+                display: flex;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-phone {
+                display: none;
+            }
+            
+            .stat-number {
+                font-size: 50px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">ROBO.SCHOOL</a>
+            
+            <nav class="nav" id="mainNav">
+                <ul class="nav-list">
+                    <li><a href="#about" class="nav-link">О школе</a></li>
+                    <li><a href="#trainers" class="nav-link">Тренеры</a></li>
+                    <li><a href="#pricing" class="nav-link">Стоимость</a></li>
+                    <li><a href="#reviews" class="nav-link">Отзывы</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                </ul>
+            </nav>
+            
+            <a href="tel:+78000001122" class="header-phone">+7 800 000 11 22</a>
+            
+            <button class="mobile-menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">ROBO SCHOOL</h1>
+                <p class="hero-description">Курсы повышения квалификации по робототехнике для педагогов начальной школы</p>
+                <button class="btn btn--primary">Записаться на курс</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <p class="about-intro"><span class="about-accent">Robo School</span> – учреждение для формирования кадрового педагогического резерва в сфере робототехники и программирования</p>
+            
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">10</div>
+                    <p class="stat-description">УМК по различным направлениям по робототехнике</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">20</div>
+                    <p class="stat-description">Школ, в которых запущена робототехника</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100</div>
+                    <p class="stat-description">Педагогов прошедших курсы повышения квалификации</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10000</div>
+                    <p class="stat-description">Обученных детей на базе собственных центров</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results">
+        <div class="container">
+            <h2 class="section-title text-center">Что вы получите после курса</h2>
+            
+            <div class="benefits-container">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 class="benefit-title">Удостоверение</h3>
+                    <p class="benefit-description">Дающее право преподавать робототехнику для детей 6-12 лет в образовательных учреждениях</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="benefit-title">Знания</h3>
+                    <p class="benefit-description">По основам разработки учебно-методических комплексов по робототехнике и программированию</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="benefit-title">Практику</h3>
+                    <p class="benefit-description">Возможность пройти практику по преподаванию робототехники на базе R:ED LAB (в оффлайн или онлайн формате)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section class="trainers" id="trainers">
+        <div class="container">
+            <h2 class="section-title text-center">Профессиональные тренеры</h2>
+            
+            <div class="trainers-container">
+                <div class="trainer-card">
+                    <img src="Irina.png" alt="Ирина Лайм - преподаватель по робототехнике" class="trainer-image">
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">Ирина Лайм</h3>
+                        <p class="trainer-role">преподаватель по робототехнике</p>
+                        <a href="#" class="trainer-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="trainer-card">
+                    <img src="Marina.png" alt="Марина Орлова - преподаватель по робототехнике" class="trainer-image">
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">Марина Орлова</h3>
+                        <p class="trainer-role">преподаватель по робототехнике</p>
+                        <a href="#" class="trainer-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="trainer-card">
+                    <img src="Maxim.png" alt="Максим Петров - преподаватель по программированию" class="trainer-image">
+                    <div class="trainer-info">
+                        <h3 class="trainer-name">Максим Петров</h3>
+                        <p class="trainer-role">преподаватель по программированию</p>
+                        <a href="#" class="trainer-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title text-center">Выберите нужный пакет</h2>
+            
+            <div class="pricing-container">
+                <div class="pricing-plan">
+                    <h3 class="plan-name">– PRO –</h3>
+                    <div class="plan-price">20.000 ₽</div>
+                    <p class="plan-feature">УМК по робототетхнике и программированию</p>
+                    <button class="btn btn--primary">Оставить заявку</button>
+                </div>
+                
+                <div class="pricing-plan">
+                    <h3 class="plan-name">– ROBO –</h3>
+                    <div class="plan-price">15.000 ₽</div>
+                    <p class="plan-feature">УМК по робототетхнике</p>
+                    <button class="btn btn--primary">Оставить заявку</button>
+                </div>
+                
+                <div class="pricing-plan">
+                    <h3 class="plan-name">– PROG –</h3>
+                    <div class="plan-price">10.000 ₽</div>
+                    <p class="plan-feature">УМК по программированию</p>
+                    <button class="btn btn--primary">Оставить заявку</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title text-center">Отзывы наших выпускников</h2>
+            
+            <div class="reviews-container">
+                <div class="review-card">
+                    <p class="review-text">"Курс полностью изменил мой подход к преподаванию. Теперь мои ученики с нетерпением ждут каждое занятие по робототехнике!"</p>
+                    <div class="review-author">
+                        <img src="https://placehold.co/50x50/141024/D52027/png?text=О" alt="Ольга Сергеева" class="author-avatar">
+                        <div class="author-info">
+                            <span class="author-name">Ольга Сергеева</span>
+                            <span class="author-role">учитель начальных классов</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <p class="review-text">"Я получил не только теоретические знания, но и массу практических навыков, которые сразу же применил в своей работе."</p>
+                    <div class="review-author">
+                        <img src="https://placehold.co/50x50/141024/D52027/png?text=А" alt="Алексей Иванов" class="author-avatar">
+                        <div class="author-info">
+                            <span class="author-name">Алексей Иванов</span>
+                            <span class="author-role">педагог дополнительного образования</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <p class="review-text">"Отличный баланс теории и практики! Преподаватели всегда готовы помочь и ответить на любые вопросы."</p>
+                    <div class="review-author">
+                        <img src="https://placehold.co/50x50/141024/D52027/png?text=Е" alt="Екатерина Петрова" class="author-avatar">
+                        <div class="author-info">
+                            <span class="author-name">Екатерина Петрова</span>
+                            <span class="author-role">учитель информатики</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Section -->
+    <section class="application" id="application">
+        <div class="container app-container">
+            <div class="app-content">
+                <h2 class="app-title">Запишитесь на курс со скидкой 10%</h2>
+                <p class="app-description">Акция действительна до 10 марта 2024 года</p>
+            </div>
+            
+            <form class="app-form">
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" class="form-input" placeholder="Телефон" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-input" placeholder="E-mail" required>
+                </div>
+                <button type="submit" class="btn btn--primary" style="width: 100%;">Оформить заявку</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title text-center">Часто задаваемые вопросы</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Нужно ли техническое образование для прохождения курса?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Нет, наш курс разработан специально для педагогов без технического образования. Все материалы подаются доступным языком с постепенным погружением в тему.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Какой компьютер нужен для обучения?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Подойдет любой современный компьютер с операционной системой Windows, macOS или Linux. Минимальные требования: 4GB RAM, процессор с тактовой частотой не менее 1.5 ГГц.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Выдаете ли вы сертификат?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Да, после успешного завершения курса вы получите удостоверение о повышении квалификации установленного образца, которое дает право преподавать робототехнику в образовательных учреждениях.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Есть ли рассрочка платежа?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Да, мы предоставляем возможность оплаты курса в рассрочку на срок до 6 месяцев без первоначального взноса.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners">
+        <div class="container">
+            <h2 class="section-title text-center">Наши партнеры</h2>
+            
+            <div class="partners-container">
+                <img src="https://placehold.co/200x100/141024/FFFFFF/png?text=Партнер+1" alt="Партнер 1" class="partner-logo">
+                <img src="https://placehold.co/200x100/141024/FFFFFF/png?text=Партнер+2" alt="Партнер 2" class="partner-logo">
+                <img src="https://placehold.co/200x100/141024/FFFFFF/png?text=Партнер+3" alt="Партнер 3" class="partner-logo">
+                <img src="https://placehold.co/200x100/141024/FFFFFF/png?text=Партнер+4" alt="Партнер 4" class="partner-logo">
+                <img src="https://placehold.co/200x100/141024/FFFFFF/png?text=Партнер+5" alt="Партнер 5" class="partner-logo">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-info">
+                    <div class="footer-logo">ROBO.SCHOOL</div>
+                    <p class="footer-description">Курсы повышения квалификации по робототехнике для педагогов</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="ВКонтакте"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-nav">
+                    <h3 class="footer-title">Навигация</h3>
+                    <div class="footer-links">
+                        <a href="#about" class="footer-link">О школе</a>
+                        <a href="#trainers" class="footer-link">Тренеры</a>
+                        <a href="#pricing" class="footer-link">Стоимость</a>
+                        <a href="#reviews" class="footer-link">Отзывы</a>
+                        <a href="#faq" class="footer-link">FAQ</a>
+                    </div>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3 class="footer-title">Контакты</h3>
+                    <a href="tel:+78000001122" class="footer-contact-link">+7 800 000 11 22</a>
+                    <p class="footer-description">Ежедневно с 9:00 до 20:00</p>
+                    <a href="mailto:info@roboschool.ru" class="footer-link">info@roboschool.ru</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© ROBO.SCHOOL 2024. Все права защищены</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            menuToggle.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                item.classList.toggle('faq-active');
+                
+                const icon = question.querySelector('i');
+                if (item.classList.contains('faq-active')) {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+            });
+        });
+        
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Smooth Scroll for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
